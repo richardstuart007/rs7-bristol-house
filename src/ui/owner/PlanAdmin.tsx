@@ -23,6 +23,7 @@ import { MyInput } from 'rs7-shared/MyInput'
 import { MyButton } from 'rs7-shared/MyButton'
 import { MyTextarea } from 'rs7-shared/MyTextarea'
 import { MyToggle } from 'rs7-shared/MyToggle'
+import { MyTab } from 'rs7-shared/MyTab'
 import { MyConfirmDialog, ConfirmDialogInt } from 'rs7-shared/MyConfirmDialog'
 import MySelect from 'rs7-shared/MySelect'
 import { Room, Area, Kind, Item } from '@/src/lib/structures'
@@ -341,16 +342,15 @@ export function PlanAdmin({ svgInner, viewBox }: Props): React.JSX.Element {
         {PANES.map(function renderTab(tab) {
           const active = tab === pane
           return (
-            <button
+            <MyTab
               key={tab}
-              type='button'
+              variant='pill'
+              active={active}
+              overrideClass='text-sm capitalize'
               onClick={() => switchPane(tab)}
-              className={`rounded px-3 py-1 text-sm capitalize ${
-                active ? 'bg-gray-900 text-white' : 'border border-gray-300 text-gray-700'
-              }`}
             >
               {tab}
-            </button>
+            </MyTab>
           )
         })}
       </div>
@@ -375,18 +375,15 @@ export function PlanAdmin({ svgInner, viewBox }: Props): React.JSX.Element {
             {rowList.map(function renderRowButton(row) {
               const selected = row.id === selectedId
               return (
-                <button
+                <MyTab
                   key={row.id}
-                  type='button'
+                  variant='pill'
+                  active={selected}
+                  overrideClass='px-2'
                   onClick={() => selectRow(row.id)}
-                  className={`rounded px-2 py-1 text-xs ${
-                    selected
-                      ? 'bg-gray-900 text-white'
-                      : 'border border-gray-300 text-gray-700'
-                  }`}
                 >
                   {row.label}
-                </button>
+                </MyTab>
               )
             })}
           </div>
